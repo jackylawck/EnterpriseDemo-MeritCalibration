@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://demo-tenant.companydemo.com/schemas/employee-roster.schema.json",
+  "title": "Synthetic Employee Roster Schema (Demo-Form-MC01)",
+  "description": "Data contract for de-identified employee records used by the sandbox and Excel template.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": ["id", "enName", "zhName", "dept", "rank", "grade", "origPoint", "currentSalary"],
+    "properties": {
+      "id": { "type": "string", "pattern": "^EMP-[0-9]{3}$" },
+      "enName": { "type": "string", "minLength": 1 },
+      "zhName": { "type": "string", "minLength": 1 },
+      "dept": { "type": "string", "enum": ["OPS", "BIZ", "TECH", "FIN", "CS", "ADM"] },
+      "rank": { "type": "string", "enum": ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "-"] },
+      "origPoint": { "type": ["integer", "null"], "minimum": 1, "maximum": 160 },
+      "currentSalary": { "type": "integer", "minimum": 1000 }
+    }
+  }
+}
