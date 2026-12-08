@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "projectName": "EnterpriseDemo-MeritCalibration",
+    "chineseTitle": "二維績效調薪校準系統",
+    "formReference": "Demo-Form-MC01",
+    "edition": "SME Lightweight Reference Implementation (45-Headcount Synthetic Benchmark)",
+    "schemaVersion": "1.2.0",
+    "systemNature": "100% Deterministic Rule Engine (Zero AI / ML / LLM)",
+    "deidentified": true,
+    "privacyDesign": "設計上不傳輸、不持久化；所有運算於瀏覽器本地或企業內網試算表完成",
+    "recalculationNote": "本活頁簿由 scripts/build_template.py 讀取 config/policy-params.json 生成並寫入原生公式；openpyxl 不預存公式快取，請以 Microsoft Excel 或 LibreOffice 打開以自動重算所有數值。"
+  },
+  "baselineDefaults": {
+    "orgRating": "C",
+    "indRating": "C",
+    "companyBudgetCapPct": 0.04,
+    "basePointSalaryHKD": 10000,
+    "stepIncrementPct": 0.015,
+    "totalSalaryPoints": 160
+  },
+  "ratingScale": [
+    {
+      "code": "A",
+      "label": "A (大於90分至100分)",
+      "minScore": 90.01,
+      "maxScore": 100.0,
+      "capType": "strict_max",
+      "maxShare": 0.05,
+      "baselineWeight": 0.05,
+      "ruleDescription": "不多於 5%"
+    },
+    {
+      "code": "B",
+      "label": "B (大於80分至90分)",
+      "minScore": 80.01,
+      "maxScore": 90.0,
+      "capType": "strict_max",
+      "maxShare": 0.2,
+      "baselineWeight": 0.2,
+      "ruleDescription": "不多於 20%"
+    },
+    {
+      "code": "C",
+      "label": "C (大於70分至80分)",
+      "minScore": 70.01,
+      "maxScore": 80.0,
+      "capType": "floating",
+      "targetShare": 0.5,
+      "minHealthyShare": 0.4,
+      "maxHealthyShare": 0.75,
+      "baselineWeight": 0.5,
+      "ruleDescription": "約 50% (浮動)"
+    },
+    {
+      "code": "D",
+      "label": "D (大於50分至70分)",
+      "minScore": 50.01,
+      "maxScore": 70.0,
+      "capType": "reference_max",
+      "maxShare": 0.15,
+      "baselineWeight": 0.15,
+      "ruleDescription": "約 15% (不多於 15%)"
+    },
+    {
+      "code": "E",
+      "label": "E (30分至50分)",
+      "minScore": 30.0,
+      "maxScore": 50.0,
+      "capType": "combined_max",
+      "combinedGroup": "E+F",
+      "combinedMaxShare": 0.1,
+      "baselineWeight": 0.07,
+      "ruleDescription": "E+F 不多於 10%"
+    },
+    {
+      "code": "F",
+      "label": "F (少於30分)",
+      "minScore": 0.0,
+      "maxScore": 29.99,
+      "capType": "combined_max",
+      "combinedGroup": "E+F",
+      "combinedMaxShare": 0.1,
+      "baselineWeight": 0.03,
+      "ruleDescription": "E+F 不多於 10%"
+    }
+  ],
+  "groupPoolCapPoints": {
+    "A": {
+      "points": 5,
+      "shareRef": "不多於 5%",
+      "desc": "傑出表現團隊（大於90分至100分）：組別加薪池按每人 +5 Points 水位封頂，嚴控批出組數"
+    },
+    "B": {
+      "points": 4,
+      "shareRef": "不多於 20%",
+      "desc": "優秀表現團隊（大於80分至90分）：組別加薪池按每人 +4 Points 水位封頂"
+    },
+    "C": {
+      "points": 3,
+      "shareRef": "約 50%",
+      "desc": "良好表現團隊（大於70分至80分）：組池按每人 +3 Points 封頂，個人保底 C 跳 1 點"
+    },
+    "D": {
+      "points": 2,
+      "shareRef": "約 15%",
+      "desc": "僅僅合格團隊（大於50分至70分）：組池按每人 +2 Points 封頂"
+    },
+    "E": {
+      "points": 0,
+      "shareRef": "不多於 10%",
+      "desc": "有待改善團隊（30分至50分）：僅組內 A 級可跳 1 點，其餘凍薪"
+    },
+    "F": {
+      "points": 0,
+      "shareRef": "不多於 10%",
+      "desc": "不達標團隊（少於30分）：全組凍薪（0 Point）"
+    }
+  },
+  "meritMatrix": {
+    "A": { "A": 5, "B": 4, "C": 3, "D": 2, "E": 1, "F": 0 },
+    "B": { "A": 4, "B": 3, "C": 2, "D": 1, "E": 0, "F": 0 },
+    "C": { "A": 3, "B": 2, "C": 1, "D": 0, "E": 0, "F": 0 },
+    "D": { "A": 2, "B": 1, "C": 0, "D": 0, "E": 0, "F": 0 },
+    "E": { "A": 1, "B": 0, "C": 0, "D": 0, "E": 0, "F": 0 },
+    "F": { "A": 0, "B": 0, "C": 0, "D": 0, "E": 0, "F": 0 }
+  },
+  "smallSampleGovernance": {
+    "tier1": {
+      "minSize": 10,
+      "maxSize": null,
+      "code": "Tier 1",
+      "label": "Tier 1 (N≥10) 標準百分比上限",
+      "aMaxPct": 0.05,
+      "bMaxPct": 0.2,
+      "efMaxPct": 0.1,
+      "substantiationRequired": []
+    },
+    "tier2": {
+      "minSize": 5,
+      "maxSize": 9,
+      "code": "Tier 2",
+      "label": "Tier 2 (5–9人) A入跨組池｜B上限1人",
+      "aMaxInTeam": 0,
+      "aPoolRouting": true,
+      "bMaxInTeam": 1,
+      "substantiationRequired": ["A"]
+    },
+    "tier3": {
+      "minSize": 1,
+      "maxSize": 4,
+      "code": "Tier 3",
+      "label": "Tier 3 (N≤4) 豁免比例｜極端等級需實證",
+      "pctExempt": true,
+      "substantiationRequired": ["A", "B", "E", "F"]
+    }
+  },
+  "ranks": [
+    { "rank": "R1", "title": "文員 Clerk", "minGrade": "G1", "maxGrade": "G4", "minPoint": 1, "maxPoint": 40 },
+    { "rank": "R2", "title": "助理 Assistant", "minGrade": "G2", "maxGrade": "G5", "minPoint": 10, "maxPoint": 52 },
+    { "rank": "R3", "title": "高級助理 Senior Assistant", "minGrade": "G3", "maxGrade": "G6", "minPoint": 20, "maxPoint": 64 },
+    { "rank": "R4", "title": "助理管理 Assistant Supervisor", "minGrade": "G4", "maxGrade": "G8", "minPoint": 30, "maxPoint": 85 },
+    { "rank": "R5", "title": "管理 Supervisor", "minGrade": "G5", "maxGrade": "G10", "minPoint": 40, "maxPoint": 100 },
+    { "rank": "R6", "title": "高級管理 Senior Supervisor", "minGrade": "G6", "maxGrade": "G11", "minPoint": 50, "maxPoint": 115 },
+    { "rank": "R7", "title": "助理經理 Assistant Manager", "minGrade": "G7", "maxGrade": "G12", "minPoint": 60, "maxPoint": 130 },
+    { "rank": "R8", "title": "經理 Manager", "minGrade": "G8", "maxGrade": "G14", "minPoint": 75, "maxPoint": 145 },
+    { "rank": "R9", "title": "高級經理 Senior Manager", "minGrade": "G9", "maxGrade": "G15", "minPoint": 90, "maxPoint": 160 }
+  ],
+  "roundingRules": {
+    "salaryPointStepRounding": "ROUND(base * (1 + pct)^pt, -1)",
+    "groupPoolCapRounding": "ROUNDUP(SUM(member_pool_allowance), -1)",
+    "budgetNeutralEpsilon": 1e-09
+  },
+  "syntheticDepartments": [
+    { "dept": "OPS", "deptName": "營運部 (Operations)", "headcount": 15, "tier": "Tier 1" },
+    { "dept": "BIZ", "deptName": "業務發展部 (Business Development)", "headcount": 9, "tier": "Tier 2" },
+    { "dept": "TECH", "deptName": "技術交付部 (Technology & Delivery)", "headcount": 7, "tier": "Tier 2" },
+    { "dept": "FIN", "deptName": "財務控制部 (Finance & Control)", "headcount": 6, "tier": "Tier 2" },
+    { "dept": "CS", "deptName": "客戶服務部 (Customer Success)", "headcount": 5, "tier": "Tier 2" },
+    { "dept": "ADM", "deptName": "行政支援部 (Administration & Support)", "headcount": 3, "tier": "Tier 3" }
+  ],
+  "scenarioPresets": {
+    "baseline": {
+      "id": "baseline",
+      "title": "基準情境：全員 C 級",
+      "badge": "Baseline (Org=C × Ind=C)",
+      "summary": "45 人全公司預設 Org=C × Ind=C。呈現 4.0% 預算緩衝、EMP-005 (R5 頂點 Pt 100) 自動封頂使實際生效均跳降至 0.98 Pt，以及 EMP-028 非薪點制幾何級數進十位估算。",
+      "deptOrgRatings": { "OPS": "C", "BIZ": "C", "TECH": "C", "FIN": "C", "CS": "C", "ADM": "C" },
+      "employeeRatings": {}
+    },
+    "tier3_micro": {
+      "id": "tier3_micro",
+      "title": "情境 1：3 人微型組極端評級",
+      "badge": "Tier 3 (ADM, N=3)",
+      "summary": "行政支援部（ADM，3 人）豁免百分比上限，將 EMP-043 評為 A 級、EMP-045 評為 E 級。規則引擎放行百分比限制，但對高（A）與低（E）極端等級同步觸發「須附實證與隔級覆核」護欄。",
+      "deptOrgRatings": { "OPS": "C", "BIZ": "C", "TECH": "C", "FIN": "C", "CS": "C", "ADM": "C" },
+      "employeeRatings": { "EMP-043": "A", "EMP-045": "E" }
+    },
+    "tier2_small": {
+      "id": "tier2_small",
+      "title": "情境 2：6 人小組 B 級超限＋A 級入池",
+      "badge": "Tier 2 (FIN, N=6)",
+      "summary": "財務控制部（FIN，6 人）嘗試批出 1 個 A 級及 2 個 B 級。引擎即時觸發雙重護欄：A 級觸發「跨組校準池路由提示」，同時攔截 B 級超出「組內最多 1 人」固定人數上限。",
+      "deptOrgRatings": { "OPS": "C", "BIZ": "C", "TECH": "C", "FIN": "C", "CS": "C", "ADM": "C" },
+      "employeeRatings": { "EMP-032": "A", "EMP-033": "B", "EMP-034": "B" }
+    },
+    "tier1_large": {
+      "id": "tier1_large",
+      "title": "情境 3：15 人大組比例超限＋頂點封頂",
+      "badge": "Tier 1 (OPS, N=15)",
+      "summary": "營運部（OPS，15 人）按標準百分比上限為 A≤1、B≤3。此情境刻意評出 2 個 A（含已達 R5 頂點之 EMP-005）及 4 個 B，示範 Tier 1 比例超限攔截與頂點轉一次性獎金提示。",
+      "deptOrgRatings": { "OPS": "C", "BIZ": "C", "TECH": "C", "FIN": "C", "CS": "C", "ADM": "C" },
+      "employeeRatings": {
+        "EMP-001": "A", "EMP-005": "A",
+        "EMP-002": "B", "EMP-003": "B", "EMP-004": "B", "EMP-006": "B"
+      }
+    },
+    "calibrated_curve": {
+      "id": "calibrated_curve",
+      "title": "校準達標示範：全公司受控分佈",
+      "badge": "Calibrated Within Policy (45人)",
+      "summary": "模擬經跨組校準會議後之均衡分佈（全公司 A=2 人 [4.4%]、B=8 人 [17.8%]、C=26 人 [57.8%]、D=5 人 [11.1%]、E+F=4 人 [8.9%]），各組不超池且封頂後實際生效均跳為 1.04 Pt，維持於 1.05 Pt 預算中性基準內。",
+      "deptOrgRatings": { "OPS": "C", "BIZ": "C", "TECH": "C", "FIN": "C", "CS": "C", "ADM": "C" },
+      "employeeRatings": {
+        "EMP-001": "A", "EMP-002": "B", "EMP-003": "B", "EMP-004": "B",
+        "EMP-013": "D", "EMP-014": "D", "EMP-015": "E",
+        "EMP-016": "B", "EMP-023": "D", "EMP-024": "E",
+        "EMP-025": "B", "EMP-031": "D",
+        "EMP-032": "B", "EMP-037": "D",
+        "EMP-038": "B", "EMP-042": "E",
+        "EMP-043": "A", "EMP-044": "B", "EMP-045": "F"
+      }
+    }
+  }
+}
