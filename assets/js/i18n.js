@@ -134,8 +134,8 @@
       deptOrgRatings: { OPS: "C", BIZ: "C", TECH: "C", FIN: "C", CS: "C", ADM: "C" },
       employeeRatings: {},
       zh: {
-        plain: "在未開始評分前，全表先鎖定「組別 C × 個人 C」作財務基準：老闆一眼就見到常態加薪每月只需 HK$21,060（佔總薪 1.45%），距離 4.0% 天花板尚餘 HK$36,880 緩衝。",
-        tech: "EMP-005 已處於 R5 頂點 (Pt 100)，矩陣名義跳 1 點但封頂後實跳 0 點，故全公司名義均跳 (P) 為 1.00 Pt，實際生效均跳 (AA) 為 0.98 Pt；EMP-028 非薪點制則自動觸發幾何進十位估算。"
+        plain: "在正式啟動評核前，全表先鎖定「組別 C × 個人 C」作為財務基準線：管理層可直觀掌握常態分佈下的標準薪酬增幅（每月 HK$21,060，佔現時總薪 1.45%），距離 4.0% 預算天花板尚餘 HK$36,880 緩衝空間。",
+        tech: "EMP-005 已處於 R5 頂點（Pt 100），矩陣名義跳 1 點但封頂後實跳 0 點，故全公司名義均跳（P 欄）為 1.00 Pt，實際生效均跳（AA 欄）為 0.98 Pt；EMP-028 非薪點制則自動採用幾何進十位估算。"
       },
       en: {
         plain: "Before ratings begin, locking the sheet at Org C × Ind C gives leadership a clear cost anchor: baseline raises cost HK$21,060/month (1.45%), leaving a HK$36,880 buffer below the 4.0% ceiling.",
@@ -146,8 +146,8 @@
       deptOrgRatings: { OPS: "C", BIZ: "C", TECH: "C", FIN: "C", CS: "C", ADM: "C" },
       employeeRatings: { "EMP-043": "A", "EMP-045": "E" },
       zh: {
-        plain: "行政支援部（ADM）只有 3 個人，按傳統百分比永遠計不出 A 或 E 級名額。Tier 3 規則豁免其百分比限制，同時要求主管為這 2 位極端評級員工補交客觀實證，兼顧公平與防濫用。",
-        tech: "N=3 落入 Tier 3 (N≤4)：規則引擎放行比例上限，並同步掃描高（A/B）與低（E/F）極端等級，向部門匯總表與行級提示觸發「須附實證與隔級覆核」護欄。"
+        plain: "行政支援部（ADM）編制為 3 人，若套用傳統百分比限制將無法分配 A 或 E 級名額。Tier 3 規則豁免其百分比上限，同時要求主管為極端評級提交客觀績效實證並經隔級覆核，兼顧評核公平與內控嚴謹度。",
+        tech: "N=3 落入 Tier 3（N≤4）：規則引擎放行比例上限，並同步掃描高（A/B）與低（E/F）極端等級，向部門匯總表與行級提示觸發「須附實證與隔級覆核」護欄。"
       },
       en: {
         plain: "Admin Support (ADM) has only 3 staff—traditional percentage caps would freeze out top or low ratings. Tier 3 exempts percentage caps while mandating objective substantiation for both A and E ratings.",
@@ -158,8 +158,8 @@
       deptOrgRatings: { OPS: "C", BIZ: "C", TECH: "C", FIN: "C", CS: "C", ADM: "C" },
       employeeRatings: { "EMP-032": "A", "EMP-033": "B", "EMP-034": "B" },
       zh: {
-        plain: "財務控制部（FIN，6 人）嘗試同時批 1 個 A 級及 2 個 B 級。系統即時攔截 B 級超限（5–9 人小組最多只可批 1 個 B），並將 A 級標示為「跨組校準池路由提示」，交由大池統籌競爭。",
-        tech: "N=6 屬 Tier 2 (5–9人)：引擎嚴格區分「硬性超限（B>1 亮紅燈）」與「路由提示（A 級轉入 15–20 人跨組校準池，屬流程提示而非違規）」，避免小部門評分通膨。"
+        plain: "財務控制部（FIN，6 人）嘗試同時評定 1 名 A 級與 2 名 B 級。規則引擎即時攔截 B 級超限（5 至 9 人小組固定上限為 1 人），並將 A 級標記為「跨組校準池路由提示」，納入跨部門大池統籌競爭。",
+        tech: "N=6 屬 Tier 2（5–9 人）：引擎嚴格區分「硬性超限（B>1 亮紅燈）」與「路由提示（A 級轉入 15–20 人跨組校準池，屬流程提示而非違規）」，防止小部門評分通膨。"
       },
       en: {
         plain: "Finance & Control (FIN, 6 staff) attempts to grant 1 A and 2 B ratings. Guardrails immediately block B>1 (fixed cap of 1 for 5–9 staff) and route the A candidate into a cross-team calibration pool.",
@@ -173,8 +173,8 @@
         "EMP-002": "B", "EMP-003": "B", "EMP-004": "B", "EMP-006": "B"
       },
       zh: {
-        plain: "營運部（OPS，15 人）屬大組，標準上限為 A≤1 人、B≤3 人。這裡刻意超批至 2 個 A 及 4 個 B，系統立即亮起比例超限警示；其中 EMP-005 已達 R5 頂點，自動封頂並建議將超出的 3 點轉發一次性獎金。",
-        tech: "N=15 屬 Tier 1 (N≥10)：ROUND(15×5%)=1、ROUND(15×20%)=3。EMP-005 (Pt 100) 獲批 A 級 (+3 Pt) 時，MIN(100, 103)=100，自動封頂並輸出「超出 3 Pt 建議轉獎金」提示。"
+        plain: "營運部（OPS，15 人）適用標準百分比上限（A ≤ 1 人、B ≤ 3 人）。此情境模擬超批至 2 名 A 級與 4 名 B 級，系統即時觸發比例超限警示；其中 EMP-005 已達 R5 職級頂點，自動封頂並提示將超出的 3 個跳點轉為一次性績效獎金。",
+        tech: "N=15 屬 Tier 1（N≥10）：ROUND(15×5%)=1、ROUND(15×20%)=3。EMP-005（Pt 100）獲批 A 級（+3 Pt）時，MIN(100, 103)=100，自動封頂並輸出「超出 3 Pt 建議轉獎金」提示。"
       },
       en: {
         plain: "Operations (OPS, 15 staff) follows standard percentage caps (A≤1, B≤3). Over-allocating 2 A and 4 B ratings triggers a Tier 1 breach; meanwhile capped EMP-005 freezes at Pt 100 with a lump-sum bonus alert.",
@@ -193,11 +193,11 @@
         "EMP-043": "A", "EMP-044": "B", "EMP-045": "F"
       },
       zh: {
-        plain: "模擬跨組校準後的均衡結果：全公司 A 級 2 人（4.4%）、B 級 8 人（17.8%）、C 級 25 人（55.6%）、D 級 6 人（13.3%）、E+F 級 4 人（8.9%）。高績效者獲實質差異化加薪，而總支出僅佔總薪 1.93%，完全守住預算紅線。",
-        tech: "展示「雙軌跳點」精髓：雖然全公司矩陣名義均跳 (P) 為 1.07 Pt（略高於 1.05），但計入 EMP-005 職級頂點封頂後，實際生效均跳 (AA) 為 1.04 Pt ≤ 1.05 Pt，嚴格通過預算中性檢核。"
+        plain: "模擬經跨組校準會議調整後的受控分佈：全公司 A 級 2 人（4.4%）、B 級 8 人（17.8%）、C 級 26 人（57.8%）、D 級 5 人（11.1%）、E+F 級 4 人（8.9%）。高績效骨幹獲得實質報酬差異化，而總月增支出僅佔現時總薪 1.93%，嚴格維持於預算上限內。",
+        tech: "體現「雙軌跳點」控制精髓：雖然全公司矩陣名義均跳（P 欄）為 1.07 Pt（略高於 1.05），但計入 EMP-005 職級頂點封頂後，實際生效均跳（AA 欄）為 1.04 Pt ≤ 1.05 Pt，嚴格通過預算中性檢核。"
       },
       en: {
-        plain: "Simulates a post-calibration distribution: 2 A (4.4%), 8 B (17.8%), 25 C (55.6%), 6 D (13.3%), and 4 E+F (8.9%). Top performers earn clear pay differentiation while total payroll rises just 1.93%.",
+        plain: "Simulates a post-calibration distribution: 2 A (4.4%), 8 B (17.8%), 26 C (57.8%), 5 D (11.1%), and 4 E+F (8.9%). Top performers earn clear pay differentiation while total payroll rises just 1.93%.",
         tech: "Demonstrates dual-track step control: nominal matrix average (Col P) is 1.07 Pt, yet after enforcing EMP-005's Pay Cap, effective average (Col AA) is 1.04 Pt <= 1.05 Pt, passing strict budget neutrality."
       }
     }
@@ -207,34 +207,34 @@
     zh: {
       pageTitle: "中小企二維績效調薪校準系統 | EnterpriseDemo-MeritCalibration",
       pageDesc:
-        "無需額外授權、純規則驅動（非 AI）的中小企二維績效調薪與小樣本治理參考實作。結合組織×個人跳點矩陣、三級小樣本護欄、頂點封頂與預算中性儀表板，附互動決策沙盒與無 VBA Excel 範本。",
+        "無需額外授權、純規則驅動（非 AI）的中小企二維績效調薪與小樣本治理參考實作。透過組織×個人跳點矩陣、三級小樣本護欄、職級頂點封頂與預算中性儀表板，附互動決策沙盒與無 VBA Excel 範本。",
       toggleBtn: "English",
       brandTitle: "二維績效調薪校準系統",
-      eyebrow: "中小企薪酬管治・非 AI 確定性參考實作（Demo-Form-MC01）",
-      heroTitle: "30 秒看懂：45 人中小企如何在不超預算前提下，做到公平且拉開差距的績效調薪",
+      eyebrow: "中小企薪酬管治與規則工程・非 AI 確定性參考實作（Demo-Form-MC01）",
+      heroTitle: "兼顧財務紀律與小團隊程序公平：二維績效連動與受控分佈調薪機制",
       heroLead:
-        "中小企做年度調薪，最常卡在「市道差點控成本」同「細部門得幾個人點計百分比」。本參考實作無需買額外軟件、亦不含任何 AI 推論，透過「公司表現 × 個人表現」跳點矩陣、按人數分級的小樣本護欄與無 VBA Excel 範本，讓管理層與 HR 即場推演每一筆加薪。",
-      chipArch: "中小企輕量方案・零額外授權",
+        "本專案為一套面向中小型企業的確定性薪酬校準參考實作（Reference Implementation）。無需額外採購第三方授權，亦不含任何 AI 推論組件，透過「組織績效 × 個人績效」二維跳點矩陣、按團隊規模分級的小樣本治理規則及無 VBA 試算表範本，協助管理層與人力資源部門在預設預算上限內完成可追溯的調薪校準。",
+      chipArch: "中小企輕量架構・零額外授權",
       chipControl: "Control-Mapped: ISO 27001 / 27701",
       chipNonAi: "確定性規則引擎・非 AI",
       chipCsp: "Strict CSP・零對外傳輸",
-      painTitle: "中小企年度調薪的常見痛點",
-      pain1: "只看個人分數加薪，業績轉差時人工成本居高不下；改用齊頭式加薪，又留不住高績效骨幹。",
-      pain2: "3 至 8 人小團隊硬套「A 級最多 5%」，計出「0.3 個名額」引起主管拗數與員工質疑不公。",
-      pain3: "已達職級頂點或非薪點制員工難以統一計算，往往到最後一刻才發現總額超出預算天花板。",
-      solTitle: "本參考架構的應對機制",
-      sol1: "雙維度動態收放：個人實跳薪點同時掛鉤「組別業績（A–F）」與「個人評級（A–F）」，好景多獎、淡市保底。",
-      sol2: "小樣本三級規則：10 人以上用標準比例；5–9 人設 B 級上限 1 人並將 A 級送入跨組池；4 人以下免比例但極端評級須附實證。",
-      sol3: "預算雙重防線：同步追蹤「4.0% 總額天花板」與「封頂後實際平均跳點（AA 欄）」，未簽批前即見超支預警。",
+      painTitle: "傳統調薪機制的常見管理痛點",
+      pain1: "單一維度掛鉤的財務剛性：調薪若僅依據個人評分，營運承壓時易導致固定薪酬成本剛性膨脹；若改採齊頭式調整，則難以體現高績效員工的報酬差異化。",
+      pain2: "小樣本團隊的配額失真：人數少於 10 人的團隊若直接套用百分比強制分佈（如 A 級上限 5%），會產生不足 1 個名額的計算僵局，影響評核公信力與程序公平。",
+      pain3: "封頂與特殊職級的預算盲區：已達職級薪點上限或非薪點制人員若缺乏統一計算規則，容易在審批後期出現預算偏差。",
+      solTitle: "本參考架構的治理機制",
+      sol1: "二維績效連動矩陣：個人實跳薪點同時取決於「組別績效（A–F）」與「個人績效（A–F）」，使整體薪酬池隨營運表現動態調節，同時保留個人貢獻差距。",
+      sol2: "三級小樣本治理規則：10 人或以上團隊依標準百分比封頂；5 至 9 人團隊設 B 級上限 1 人並將 A 級納入跨組校準池統籌；4 人或以下團隊豁免比例限制，但極端評級須附客觀實證。",
+      sol3: "預算中性雙重檢核：同步追蹤「4.0% 總預算天花板」與「封頂後實際生效平均跳點（AA 欄）」，確保跨組微調後整體增幅仍維持於預設基準線內。",
       simTitle: "互動決策沙盒：45 人虛擬中小企調薪與護欄驗證",
       simSub:
-        "無需輸入任何公司資料。點選下列五項預設情境或切換全公司組織績效（Org A–F），即時觀察加薪池收放、小樣本規則攔截與預算緩衝（純瀏覽器本地運算，零資料傳輸）。",
+        "無需輸入任何真實資料。點選下列五項預設情境或切換全公司組織績效（Org A–F），即時檢視加薪池收放、小樣本規則攔截與預算緩衝（純瀏覽器本地運算，無資料傳輸）。",
       btnS1: "情境 1：基準全員 C 級",
       btnS2: "情境 2：3 人微型組極端評級",
       btnS3: "情境 3：6 人小組超限＋A 級入池",
       btnS4: "情境 4：15 人大組超限＋頂點封頂",
       btnS5: "情境 5：校準達標均衡分佈",
-      lblOrgSwitch: "一鍵測試全公司組織績效（Org Rating）：",
+      lblOrgSwitch: "切換全公司組織績效（Org Rating）：",
       panelBudget: "1. 全公司預算與成本摘要",
       lblPayroll: "現時月薪總額（45 人）",
       lblMonthlyInc: "實際每月加薪總額",
@@ -248,11 +248,11 @@
       lblNeutralStatus: "預算中性檢核",
       lblPoolSum: "組別池理論總上限",
       panelGuardrails: "3. 確定性規則護欄輸出",
-      lblPlainTakeaway: "白話管理重點：",
-      lblTechTakeaway: "規則引擎與審計機制：",
+      lblPlainTakeaway: "治理與業務重點：",
+      lblTechTakeaway: "工程實作與審計機制：",
       workbenchTitle: "進階互動試算與中小企即用範本",
       detDeptTitle: "1. 六個通用部門即時監控矩陣（可獨立微調各部門 Org Rating）",
-      detDeptDesc: "刻意涵蓋 15 / 9 / 7 / 6 / 5 / 3 人三級邊界，直接切換單一部門表現即可見組池與小樣本規則變化。",
+      detDeptDesc: "涵蓋 15 / 9 / 7 / 6 / 5 / 3 人三級規模邊界，調整單一部門表現即可檢視組池上限與小樣本規則變化。",
       btnReset: "重設基準 (Org=C × Ind=C)",
       thDept: "部門",
       thHeadcount: "人數",
@@ -265,7 +265,7 @@
       thStatus: "檢核狀態",
       detEmpTitle: "2. 45 名虛擬員工逐人明細表（含 EMP-005 頂點封頂與 EMP-028 非薪點制示範）",
       lblDeptFilter: "篩選部門：",
-      empHint: "可直接修改個人評級 A–F 或填入特批跳點，即時連動上方儀表板。",
+      empHint: "可直接調整個人評級 A–F 或填入特批跳點，即時連動上方預算儀表板。",
       thEmpId: "編號",
       thEmpName: "姓名",
       thDeptShort: "部門",
@@ -276,8 +276,8 @@
       thSteps: "名義／生效Pt",
       thNewSal: "新月薪／月增",
       thRowAlert: "規則提示",
-      detToolTitle: "3. 想拿回公司用？自訂團隊規模快速試算與範本下載",
-      detToolDesc: "輸入貴公司某個部門的約略人數、平均月薪與目標預算比例，於瀏覽器本地即時估算適用小樣本分級與月度預算天花板（絕不上傳）。",
+      detToolTitle: "3. 企業本地試算與標準範本下載",
+      detToolDesc: "輸入團隊規模、平均月薪與目標預算比例，於瀏覽器本地即時估算適用小樣本分級與月度預算天花板（無資料上傳）。",
       lblCustomN: "團隊人數 (N)",
       lblCustomSal: "平均月薪 (HK$)",
       lblCustomOrg: "預期組別績效",
@@ -285,7 +285,7 @@
       btnDownloadXlsx: "下載去敏化 SME Excel 範本 (.xlsx)",
       btnExportCsv: "匯出目前試算結果 (.csv · 防公式注入)",
       xlsxRecalcNote:
-        "備註：.xlsx 範本由 Python 讀取 SSOT JSON 自動生成並寫入原生公式（零 VBA 巨集），不預存公式快取，請使用 Microsoft Excel 或 LibreOffice Calc 打開以自動重算。",
+        "備註：.xlsx 範本由 Python 讀取 SSOT JSON 自動生成並寫入原生公式（零 VBA 巨集），不預存公式快取，請使用 Microsoft Excel 或 LibreOffice Calc 開啟以自動重算。",
       deepTitle: "技術架構、法規適用性與資安邊界",
       det1Title: "1. 脫敏技術藍圖與管治文件（Schemas, Flows, Config & Governance）",
       det1Desc: "所有企業識別、員工資料與內部表單編號均已清洗為通用 Demo 佔位符，完整保留可驗證的資料合約與計算規則：",
@@ -325,7 +325,6 @@
       footerDisclaimer:
         "免責聲明：本專案為中小企薪酬管治與規則工程示範而設之脫敏參考實作（Enterprise Demo），所有員工、薪點與部門均為虛擬佔位符，不構成法律、僱傭、稅務或審計意見。",
       footerLink: "查看 GitHub 原始碼與管治文件",
-      // Dynamic runtime strings
       allDeptsOpt: "全部部門（45 人）",
       poolNoteOver: "註：6 個部門理論加薪池總水位高於 4.0% 天花板，屬各組理論封頂水位；實際預算以「實際月加薪」及「AA 封頂後均跳」雙重檢核為準。",
       poolNoteWithin: "組池理論水位低於 4.0% 預算天花板，整體財務空間充裕。",
@@ -343,20 +342,20 @@
         "Zero-extra-license, strictly non-AI SME two-dimensional merit matrix and small-sample governance reference implementation with interactive sandbox and macro-free Excel template.",
       toggleBtn: "繁體中文",
       brandTitle: "2D Merit Calibration System",
-      eyebrow: "SME Compensation Governance • Deterministic Non-AI Reference (Demo-Form-MC01)",
-      heroTitle: "In 30 Seconds: How a 45-Person SME Delivers Fair, Differentiated Pay Raises Within Budget",
+      eyebrow: "SME Compensation Governance & Rule Engineering • Deterministic Non-AI Reference (Demo-Form-MC01)",
+      heroTitle: "Balancing Financial Discipline with Small-Team Procedural Fairness: Two-Dimensional Merit Matrix & Constrained Distribution",
       heroLead:
-        "Annual pay reviews in SMEs often stumble on controlling payroll in lean years and applying percentage quotas to small teams. Built with zero extra software licenses and zero AI inference, this reference pairs an Organization × Individual step matrix with 3-tier small-sample guardrails and a macro-free Excel template.",
+        "A deterministic compensation calibration reference implementation designed for small and medium enterprises. Requiring zero third-party licenses and zero AI inference, it combines an Organization × Individual step matrix, team-size-tiered small-sample guardrails, and a macro-free Excel template so leadership and HR can execute traceable pay reviews within budget.",
       chipArch: "SME Lightweight • Zero Extra License",
       chipControl: "Control-Mapped: ISO 27001 / 27701",
       chipNonAi: "Deterministic Rules • Non-AI",
       chipCsp: "Strict CSP • Zero Network Egress",
-      painTitle: "Common SME Pay-Review Challenges",
-      pain1: "Linking raises only to individual scores risks rigid payroll inflation in downturns, while flat raises fail to retain top contributors.",
-      pain2: "Applying a strict 5% A-grade cap to a 3–8 person team produces fractional slots (e.g., 0.3), sparking disputes and perceived unfairness.",
-      pain3: "Pay-capped senior staff and ungraded specialists are easily miscalculated, causing late-stage budget overruns.",
+      painTitle: "Common Governance Challenges in Legacy Pay Reviews",
+      pain1: "Financial Rigidity of Single-Axis Reviews: Linking raises solely to individual scores risks rigid payroll expansion during downturns, whereas flat across-the-board increases fail to differentiate top contributors.",
+      pain2: "Small-Sample Quota Distortion: Applying strict percentage distribution caps (such as a 5% A-grade ceiling) to teams under 10 staff produces fractional slot deficits, undermining rating credibility and procedural fairness.",
+      pain3: "Budget Blind Spots on Capped & Ungraded Roles: Without deterministic handling for employees at Rank maximum points or outside standard pay scales, late-stage budget variances frequently emerge.",
       solTitle: "Governance Mechanisms in This Reference",
-      sol1: "Two-Dimensional Scaling: Actual step progression links Organization Rating (A–F) with Individual Rating (A–F) so pools expand in strong years and tighten automatically in lean years.",
+      sol1: "Two-Dimensional Merit Matrix: Actual step progression links Organization Rating (A–F) with Individual Rating (A–F) so pools expand in strong years and tighten automatically in lean years.",
       sol2: "3-Tier Small-Sample Rules: Teams ≥10 use standard caps; teams of 5–9 cap B-grades at 1 and route A-grades to a cross-team calibration pool; teams ≤4 are cap-exempt with mandatory substantiation for extreme grades.",
       sol3: "Dual Budget Guardrails: Tracks both the 4.0% payroll ceiling and post-cap effective average steps (Col AA) before executive sign-off.",
       simTitle: "Interactive Decision Sandbox: 45-Person Synthetic SME & Guardrail Verification",
@@ -381,8 +380,8 @@
       lblNeutralStatus: "Budget-Neutral Check",
       lblPoolSum: "Theoretical Dept Pool Sum",
       panelGuardrails: "3. Deterministic Rule Guardrails",
-      lblPlainTakeaway: "Plain-Language Management Takeaway:",
-      lblTechTakeaway: "Rule Engine & Audit Mechanics:",
+      lblPlainTakeaway: "Governance & Operational Takeaway:",
+      lblTechTakeaway: "Engineering & Audit Mechanics:",
       workbenchTitle: "Interactive Workbench & Take-Home SME Template",
       detDeptTitle: "1. Six Generic Departments Monitor (Adjust Individual Dept Org Ratings)",
       detDeptDesc: "Deliberately spans 15 / 9 / 7 / 6 / 5 / 3 headcount boundaries across Tiers 1–3. Adjust any department's Org Rating to see live pool impacts.",
@@ -409,8 +408,8 @@
       thSteps: "Nom / Eff Pt",
       thNewSal: "New Pay / Inc.",
       thRowAlert: "Rule Prompt",
-      detToolTitle: "3. Taking It Back to Your Company? Quick Team Estimator & Template Download",
-      detToolDesc: "Enter your own team size, average monthly pay, and target budget cap to preview applicable small-sample rules locally (zero upload).",
+      detToolTitle: "3. Local Team Estimator & Standard Template Download",
+      detToolDesc: "Enter team size, average monthly pay, and target budget cap to preview applicable small-sample rules locally (zero upload).",
       lblCustomN: "Team Headcount (N)",
       lblCustomSal: "Avg Monthly Pay (HK$)",
       lblCustomOrg: "Expected Org Rating",
@@ -458,7 +457,6 @@
       footerDisclaimer:
         "Disclaimer: This repository is a sanitized Enterprise Demo built for SME compensation governance and deterministic rule engineering demonstration. All names, pay points, and departments are synthetic placeholders and do not constitute legal, employment, tax, or audit advice.",
       footerLink: "View GitHub Repository & Governance Docs",
-      // Dynamic runtime strings
       allDeptsOpt: "All Departments (45 Staff)",
       poolNoteOver: "Note: Sum of theoretical dept pools exceeds the 4.0% ceiling; actual budget discipline is governed by Actual Monthly Increase and post-cap Effective Avg Step (AA).",
       poolNoteWithin: "Theoretical department pool sum sits within the 4.0% budget ceiling.",
