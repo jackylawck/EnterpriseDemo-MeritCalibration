@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-HK" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- SEO Core Meta -->
+  <title>中小企二維績效調薪校準系統 | EnterpriseDemo-MeritCalibration</title>
+  <meta name="description" content="無需額外授權、純規則驅動（非 AI）的中小企二維績效調薪與小樣本治理參考實作。結合組織×個人跳點矩陣、三級小樣本護欄、頂點封頂與預算中性儀表板，附互動決策沙盒與無 VBA Excel 範本。">
+  <meta name="keywords" content="EnterpriseDemo-MeritCalibration, 二維績效調薪矩陣, 中小企薪酬校準, 小樣本績效治理, Merit Matrix, Constrained Forced Distribution, Budget Neutral Calibration, ISO 27001 Control Mapping, HK PDPO Cap 486, Governance as Code">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="google-site-verification" content="JZ5UohX-CcP_fQV0_DI9VadkKY4ZoTTkUifL88-fIcY">
+  <link rel="canonical" href="https://jackylawck.github.io/EnterpriseDemo-MeritCalibration/">
+
+  <!-- Author Metadata (Hidden from visible UI, preserved for search indexing) -->
+  <meta name="author" content="羅子淇 (Jacky Law)">
+  <meta property="article:author" content="羅子淇 (Jacky Law)">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jackylawck.github.io/EnterpriseDemo-MeritCalibration/">
+  <meta property="og:title" content="中小企二維績效調薪校準系統 | EnterpriseDemo-MeritCalibration">
+  <meta property="og:description" content="無需額外授權、純規則驅動（非 AI）的中小企二維績效調薪校準參考實作，內建 45 人合成案例決策沙盒、三級小樣本護欄與無 VBA Excel 範本。">
+  <meta property="og:locale" content="zh_HK">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="Enterprise Demo Framework">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0f4c81">
+
+  <!-- Strict Zero-Inline, Zero-External-Request CSP -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+
+  <!-- Modular Local Assets -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/rule-engine.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+
+  <!-- Structured Data (JSON-LD: SoftwareApplication + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://jackylawck.github.io/EnterpriseDemo-MeritCalibration/#org",
+        "name": "Enterprise Demo Framework",
+        "url": "https://github.com/jackylawck"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://github.com/jackylawck/#author",
+        "name": "羅子淇 (Jacky Law)",
+        "url": "https://github.com/jackylawck"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://jackylawck.github.io/EnterpriseDemo-MeritCalibration/#software",
+        "name": "EnterpriseDemo-MeritCalibration",
+        "alternateName": "二維績效調薪校準系統",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser, Microsoft Excel",
+        "author": { "@id": "https://github.com/jackylawck/#author" },
+        "publisher": { "@id": "https://jackylawck.github.io/EnterpriseDemo-MeritCalibration/#org" },
+        "description": "Zero-dependency, strictly non-AI SME reference implementation demonstrating a two-dimensional merit matrix, 3-tier small-sample governance guardrails, Rank Pay Cap protection, and budget-neutral weighted-step calibration.",
+        "license": "https://opensource.org/licenses/MIT"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What problem does EnterpriseDemo-MeritCalibration solve for SMEs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It helps small and medium enterprises (under 100 staff) link pay raises to both organization performance and individual performance while solving small-team quota distortion (teams under 10 staff) and enforcing a budget-neutral ceiling without expensive HR software."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this merit calibration tool use AI or fall under the EU AI Act / ISO 42001?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All calculations are 100% deterministic arithmetic formulas and lookup matrices defined by humans, with mandatory human-in-the-loop calibration and approval. AI-specific regulations such as the EU AI Act (Art. 3(1) & Recital 12) and ISO/IEC 42001 are explicitly not applicable."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="badge">EnterpriseDemo</span>
+        <span class="brand-title" data-i18n="brandTitle">二維績效調薪校準系統</span>
+      </div>
+      <nav class="controls" aria-label="Language Switcher">
+        <button type="button" id="langToggle" class="btn-outline">English</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero: Plain Language First -->
+    <section class="hero">
+      <p class="eyebrow" data-i18n="eyebrow">中小企薪酬管治・非 AI 確定性參考實作（Demo-Form-MC01）</p>
+      <h1 data-i18n="heroTitle">30 秒看懂：45 人中小企如何在不超預算前提下，做到公平且拉開差距的績效調薪</h1>
+      <p class="lead" data-i18n="heroLead">
+        中小企做年度調薪，最常卡在「市道差點控成本」同「細部門得幾個人點計百分比」。本參考實作無需買額外軟件、亦不含任何 AI 推論，透過「公司表現 × 個人表現」跳點矩陣、按人數分級的小樣本護欄與無 VBA Excel 範本，讓管理層與 HR 即場推演每一筆加薪。
+      </p>
+
+      <div class="badge-bar" aria-label="Architecture highlights">
+        <span class="chip chip-blue" data-i18n="chipArch">SME Lightweight • Zero Extra License</span>
+        <span class="chip chip-green" data-i18n="chipControl">Control-Mapped: ISO 27001 / 27701</span>
+        <span class="chip chip-neutral" data-i18n="chipNonAi">確定性規則引擎・非 AI</span>
+        <span class="chip chip-amber" data-i18n="chipCsp">Strict CSP • Zero Network Egress</span>
+      </div>
+    </section>
+
+    <!-- Plain-Language Pain vs Solution -->
+    <section class="grid-two" aria-label="Problem and solution comparison">
+      <article class="card card-muted">
+        <h2 data-i18n="painTitle">中小企年度調薪的常見痛點</h2>
+        <ul class="clean-list">
+          <li data-i18n="pain1">只看個人分數加薪，業績轉差時人工成本居高不下；改用齊頭式加薪，又留不住高績效骨幹。</li>
+          <li data-i18n="pain2">3 至 8 人小團隊硬套「A 級最多 5%」，計出「0.3 個名額」引起主管拗數與員工質疑不公。</li>
+          <li data-i18n="pain3">已達職級頂點或非薪點制員工難以統一計算，往往到最後一刻才發現總額超出預算天花板。</li>
+        </ul>
+      </article>
+      <article class="card card-accent">
+        <h2 data-i18n="solTitle">本參考架構的應對機制</h2>
+        <ul class="clean-list">
+          <li data-i18n="sol1">雙維度動態收放：個人實跳薪點同時掛鉤「組別業績（A–F）」與「個人評級（A–F）」，好景多獎、淡市保底。</li>
+          <li data-i18n="sol2">小樣本三級規則：10 人以上用標準比例；5–9 人設 B 級上限 1 人並將 A 級送入跨組池；4 人以下免比例但極端評級須附實證。</li>
+          <li data-i18n="sol3">預算雙重防線：同步追蹤「4.0% 總額天花板」與「封頂後實際平均跳點（AA 欄）」，未簽批前即見超支預警。</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Interactive Governance Sandbox -->
+    <section class="simulator card" aria-labelledby="simHeading">
+      <div class="sim-header">
+        <h2 id="simHeading" data-i18n="simTitle">互動決策沙盒：45 人虛擬中小企調薪與護欄驗證</h2>
+        <p class="subtext" data-i18n="simSub">無需輸入任何公司資料。點選下列五項預設情境或切換全公司組織績效（Org A–F），即時觀察加薪池收放、小樣本規則攔截與預算緩衝（純瀏覽器本地運算，零資料傳輸）。</p>
+      </div>
+
+      <div class="scenario-bar" id="scenarioBar" role="group" aria-label="Simulation scenarios">
+        <button type="button" class="scenario-btn active" data-scenario="s1" aria-pressed="true" data-i18n="btnS1">情境 1：基準全員 C 級</button>
+        <button type="button" class="scenario-btn" data-scenario="s2" aria-pressed="false" data-i18n="btnS2">情境 2：3 人微型組極端評級</button>
+        <button type="button" class="scenario-btn" data-scenario="s3" aria-pressed="false" data-i18n="btnS3">情境 3：6 人小組超限＋A 級入池</button>
+        <button type="button" class="scenario-btn" data-scenario="s4" aria-pressed="false" data-i18n="btnS4">情境 4：15 人大組超限＋頂點封頂</button>
+        <button type="button" class="scenario-btn" data-scenario="s5" aria-pressed="false" data-i18n="btnS5">情境 5：校準達標均衡分佈</button>
+      </div>
+
+      <div class="org-strip">
+        <span class="org-label" data-i18n="lblOrgSwitch">一鍵測試全公司組織績效（Org Rating）：</span>
+        <div class="org-btn-group" id="orgBtnGroup" role="group" aria-label="Organization rating switcher"></div>
+      </div>
+
+      <div class="sim-grid" aria-live="polite">
+        <div class="panel">
+          <h3 data-i18n="panelBudget">1. 全公司預算與成本摘要</h3>
+          <div class="kv">
+            <span data-i18n="lblPayroll">現時月薪總額（45 人）</span>
+            <strong id="simPayroll">HK$1,448,490</strong>
+          </div>
+          <div class="kv">
+            <span data-i18n="lblMonthlyInc">實際每月加薪總額</span>
+            <strong id="simMonthlyInc">HK$21,060</strong>
+          </div>
+          <div class="kv">
+            <span data-i18n="lblAnnualInc">全年新增固定薪酬（×12）</span>
+            <span id="simAnnualInc">HK$252,720</span>
+          </div>
+          <div class="kv">
+            <span data-i18n="lblCeiling">4.0% 預算天花板／結餘</span>
+            <span id="simCeiling" class="pill pill-ok">HK$57,940</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span data-i18n="lblUsage">天花板使用率</span>
+              <span id="simUsageText">36.3%</span>
+            </div>
+            <div class="progress-track">
+              <div id="simUsageFill" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 data-i18n="panelSteps">2. 預算中性與組池水位</h3>
+          <div class="kv">
+            <span data-i18n="lblEffStep">封頂後實際均跳 (AA)</span>
+            <strong id="simEffStep">0.98 Pt</strong>
+          </div>
+          <div class="kv">
+            <span data-i18n="lblNomStep">矩陣名義均跳 (P)</span>
+            <span id="simNomStep">1.00 Pt</span>
+          </div>
+          <div class="kv">
+            <span data-i18n="lblBaselineStep">標準分佈基準線</span>
+            <span id="simBaselineStep">1.05 Pt</span>
+          </div>
+          <div class="kv">
+            <span data-i18n="lblNeutralStatus">預算中性檢核</span>
+            <span id="simNeutralStatus" class="pill pill-ok">符合基準</span>
+          </div>
+          <div class="kv">
+            <span data-i18n="lblPoolSum">組別池理論總上限</span>
+            <span id="simPoolSum">HK$64,120</span>
+          </div>
+          <p class="micro-note" id="simPoolNote"></p>
+        </div>
+
+        <div class="panel">
+          <h3 data-i18n="panelGuardrails">3. 確定性規則護欄輸出</h3>
+          <ul id="simTriggers" class="trigger-list"></ul>
+          <div id="simDistChips" class="dist-chips"></div>
+        </div>
+      </div>
+
+      <div class="explain-box">
+        <p><strong data-i18n="lblPlainTakeaway">白話管理重點：</strong> <span id="simPlain"></span></p>
+        <p><strong data-i18n="lblTechTakeaway">規則引擎與審計機制：</strong> <span id="simTech"></span></p>
+      </div>
+    </section>
+
+    <!-- Collapsible Layer 2 & 3: Interactive Tables, Custom Estimator & Downloads -->
+    <section class="deep-dive" aria-labelledby="workbenchHeading">
+      <h2 id="workbenchHeading" data-i18n="workbenchTitle">進階互動試算與中小企即用範本</h2>
+
+      <details open>
+        <summary data-i18n="detDeptTitle">1. 六個通用部門即時監控矩陣（可獨立微調各部門 Org Rating）</summary>
+        <div class="details-body">
+          <div class="toolbar">
+            <p class="subtext-inline" data-i18n="detDeptDesc">刻意涵蓋 15 / 9 / 7 / 6 / 5 / 3 人三級邊界，直接切換單一部門表現即可見組池與小樣本規則變化。</p>
+            <button type="button" id="btnReset" class="btn-outline" data-i18n="btnReset">重設基準 (Org=C × Ind=C)</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="thDept">部門</th>
+                <th class="center" data-i18n="thHeadcount">人數</th>
+                <th data-i18n="thTier">規則分級</th>
+                <th class="center" data-i18n="thOrg">組別績效</th>
+                <th class="num" data-i18n="thPoolCap">組池上限</th>
+                <th class="num" data-i18n="thActualSpend">實際月加薪</th>
+                <th class="center" data-i18n="thAbRule">A / B 規則</th>
+                <th class="center" data-i18n="thAbActual">實評 A / B</th>
+                <th data-i18n="thStatus">檢核狀態</th>
+              </tr>
+            </thead>
+            <tbody id="deptTableBody"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <details>
+        <summary data-i18n="detEmpTitle">2. 45 名虛擬員工逐人明細表（含 EMP-005 頂點封頂與 EMP-028 非薪點制示範）</summary>
+        <div class="details-body">
+          <div class="toolbar">
+            <label for="deptFilter" class="filter-label">
+              <span data-i18n="lblDeptFilter">篩選部門：</span>
+              <select id="deptFilter" class="cell-select"></select>
+            </label>
+            <span class="subtext-inline" data-i18n="empHint">可直接修改個人評級 A–F 或填入特批跳點，即時連動上方儀表板。</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="thEmpId">編號</th>
+                <th data-i18n="thEmpName">姓名</th>
+                <th data-i18n="thDeptShort">部門</th>
+                <th class="center" data-i18n="thRankPt">職級／原Pt</th>
+                <th class="num" data-i18n="thCurSal">現時月薪</th>
+                <th class="center" data-i18n="thIndRating">個人績效</th>
+                <th class="center" data-i18n="thOverride">特批Pt</th>
+                <th class="center" data-i18n="thSteps">名義／生效Pt</th>
+                <th class="num" data-i18n="thNewSal">新月薪／月增</th>
+                <th data-i18n="thRowAlert">規則提示</th>
+              </tr>
+            </thead>
+            <tbody id="empTableBody"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <details open>
+        <summary data-i18n="detToolTitle">3. 想拿回公司用？自訂團隊規模快速試算與範本下載</summary>
+        <div class="details-body">
+          <p class="subtext" data-i18n="detToolDesc">輸入貴公司某個部門的約略人數、平均月薪與目標預算比例，於瀏覽器本地即時估算適用小樣本分級與月度預算天花板（絕不上傳）。</p>
+          <div class="custom-grid">
+            <label class="field">
+              <span data-i18n="lblCustomN">團隊人數 (N)</span>
+              <input type="number" id="customN" min="1" max="500" value="8">
+            </label>
+            <label class="field">
+              <span data-i18n="lblCustomSal">平均月薪 (HK$)</span>
+              <input type="number" id="customSal" min="5000" max="300000" step="500" value="32000">
+            </label>
+            <label class="field">
+              <span data-i18n="lblCustomOrg">預期組別績效</span>
+              <select id="customOrg">
+                <option value="A">Org A (+5 Pt)</option>
+                <option value="B">Org B (+4 Pt)</option>
+                <option value="C" selected>Org C (+3 Pt)</option>
+                <option value="D">Org D (+2 Pt)</option>
+                <option value="E">Org E (0 / A+1)</option>
+                <option value="F">Org F (0 Pt)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-i18n="lblCustomCap">目標預算天花板 (%)</span>
+              <input type="number" id="customCap" min="0" max="20" step="0.5" value="4.0">
+            </label>
+          </div>
+          <div id="customOutput" class="explain-box"></div>
+          <div class="action-row">
+            <a class="btn-primary" href="./templates/SME_Merit_Calibration_Template.xlsx" download="SME_Merit_Calibration_Template.xlsx" data-i18n="btnDownloadXlsx">下載去敏化 SME Excel 範本 (.xlsx)</a>
+            <button type="button" id="btnExportCsv" class="btn-outline" data-i18n="btnExportCsv">匯出目前試算結果 (.csv · 防公式注入)</button>
+          </div>
+          <p class="micro-note" data-i18n="xlsxRecalcNote">備註：.xlsx 範本由 Python 讀取 SSOT JSON 自動生成並寫入原生公式（零 VBA 巨集），不預存公式快取，請使用 Microsoft Excel 或 LibreOffice Calc 打開以自動重算。</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Deep Dive: Blueprints, Regulatory Applicability & Security Posture -->
+    <section class="deep-dive" aria-labelledby="deepHeading">
+      <h2 id="deepHeading" data-i18n="deepTitle">技術架構、法規適用性與資安邊界</h2>
+
+      <details open>
+        <summary data-i18n="det1Title">1. 脫敏技術藍圖與管治文件（Schemas, Flows, Config & Governance）</summary>
+        <div class="details-body">
+          <p data-i18n="det1Desc">所有企業識別、員工資料與內部表單編號均已清洗為通用 Demo 佔位符，完整保留可驗證的資料合約與計算規則：</p>
+          <ul class="clean-list">
+            <li><a href="./config/policy-params.json">config/policy-params.json</a> — <span data-i18n="linkPolicy">單一事實來源（SSOT）政策參數與二維跳點矩陣</span></li>
+            <li><a href="./schemas/policy-params.schema.json">schemas/policy-params.schema.json</a> — <span data-i18n="linkPolicySchema">政策參數 JSON Schema 資料合約</span></li>
+            <li><a href="./schemas/employee-roster.schema.json">schemas/employee-roster.schema.json</a> — <span data-i18n="linkRosterSchema">去敏化員工名冊 JSON Schema 資料合約</span></li>
+            <li><a href="./flows/lightweight-approval-flow.sample.json">flows/lightweight-approval-flow.sample.json</a> — <span data-i18n="linkFlow">選配 M365 輕量簽核與唯讀歸檔脫敏藍圖</span></li>
+            <li><a href="https://github.com/jackylawck/EnterpriseDemo-MeritCalibration/blob/main/docs/GOVERNANCE_AND_APPLICABILITY.md" target="_blank" rel="noopener noreferrer">docs/GOVERNANCE_AND_APPLICABILITY.md</a> — <span data-i18n="linkGovDoc">全球法規適用性評估、非 AI 判定與責任邊界文件</span></li>
+            <li><a href="https://github.com/jackylawck/EnterpriseDemo-MeritCalibration/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a> — <span data-i18n="linkSecDoc">資安防護配置與靜態代管平台邊界聲明</span></li>
+          </ul>
+        </div>
+      </details>
+
+      <details open>
+        <summary data-i18n="det2Title">2. 國際標準與法規適用性矩陣</summary>
+        <div class="details-body">
+          <p data-i18n="det2Disclaimer">本專案為純確定性、非 AI 之技術參考實作（Reference Implementation），並非已獲認證之管理體系。以下客觀列明各項中外標準與法規之控制目標對齊參考與明確不適用範圍：</p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="thFramework">法規／標準</th>
+                <th data-i18n="thApplicability">適用定性</th>
+                <th data-i18n="thRationale">控制目標對齊與責任邊界說明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="fw1Name">ISO/IEC 27001:2022（資訊安全）</td>
+                <td><span class="pill pill-ok" data-i18n="fw1Status">控制目標對齊參考</span></td>
+                <td data-i18n="fw1Note">技術設計支援資料最小化、零對外傳輸（CSP）與防 CSV 公式注入；認證屬於組織整體 ISMS 範疇，採用方須自行落實終端加密、檔案權限隔離與備份管控。</td>
+              </tr>
+              <tr>
+                <td data-i18n="fw2Name">ISO/IEC 27701 / 香港 PDPO / GDPR / 中國內地個保法</td>
+                <td><span class="pill pill-warn" data-i18n="fw2Status">設計支援／部署端適用</span></td>
+                <td data-i18n="fw2Note">本靜態展示頁僅含虛擬資料且不收集個資；企業將範本用於真實員工調薪時，採用方（Data User / Controller）須遵守當地個資原則與跨境規定。本流程強制人工評核、跨組校準與簽批，不構成 GDPR 第 22 條純自動化決策。</td>
+              </tr>
+              <tr>
+                <td data-i18n="fw3Name">EU AI Act / ISO/IEC 42001:2023</td>
+                <td><span class="pill pill-neutral" data-i18n="fw3Status">明確不適用（非 AI）</span></td>
+                <td data-i18n="fw3Note">全流程屬確定性算術公式與查表矩陣，不含機器學習或 LLM 推論，依 EU AI Act 第 3(1) 條及序言第 12 條排除於 AI 系統定義之外；僅於日後二次開發接入 AI 評分模組時始須重估高風險義務。</td>
+              </tr>
+              <tr>
+                <td data-i18n="fw4Name">國家網信辦（CAC）生成式 AI／算法規定</td>
+                <td><span class="pill pill-neutral" data-i18n="fw4Status">明確不適用（Out of Scope）</span></td>
+                <td data-i18n="fw4Note">不含生成式 AI、深度合成或互聯網算法推薦，亦非面向公眾服務；若涉及內地員工薪酬跨境傳輸，由採用企業另行評估《個人信息保護法》路徑。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details>
+        <summary data-i18n="det3Title">3. 展示頁資安防護與代管平台邊界（Security Posture）</summary>
+        <div class="details-body">
+          <ul class="clean-list">
+            <li data-i18n="sec1">嚴格內容安全政策（CSP）：設定 default-src 'none' 並顯式封鎖 connect-src、object-src 與 media-src，無 unsafe-inline，亦無任何外部 CDN、字體或追蹤請求。</li>
+            <li data-i18n="sec2">無持久化狀態與 DOM 防護：不設 Cookie、localStorage 或 sessionStorage；字典與規則引擎經深層凍結（Object.freeze）唯讀，全站僅使用 textContent 與安全 DOM API，無 innerHTML 注入面。</li>
+            <li data-i18n="sec3">CSV 公式注入防護與代管邊界：匯出 CSV 自動將 = + - @ 開頭欄位加上單引號轉義；GitHub Pages 不支援自訂 HTTP 回應標頭（如 frame-ancestors），故不在 <meta> 宣告無效指令，企業內網自建部署時應於反向代理層補齊。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <p data-i18n="footerLeft">© 2026 EnterpriseDemo-MeritCalibration • Sanitized Non-AI Reference Implementation (v1.2.0) • MIT License</p>
+        <p class="disclaimer" data-i18n="footerDisclaimer">免責聲明：本專案為中小企薪酬管治與規則工程示範而設之脫敏參考實作（Enterprise Demo），所有員工、薪點與部門均為虛擬佔位符，不構成法律、僱傭、稅務或審計意見。</p>
+      </div>
+      <a href="https://github.com/jackylawck/EnterpriseDemo-MeritCalibration" target="_blank" rel="noopener noreferrer" data-i18n="footerLink">查看 GitHub 原始碼與管治文件</a>
+    </div>
+  </footer>
+</body>
+</html>
