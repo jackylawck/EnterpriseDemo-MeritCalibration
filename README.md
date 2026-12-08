@@ -114,25 +114,3 @@ npm test
 * Open-Source License & Non-Reliance Disclaimer: [`LICENSE`](https://www.google.com/search?q=LICENSE)
 
 
-
-```[cite: 1]
-
----
-
-### 操作步驟與確認方式
-
-<Steps>
-  <Step title="貼上內容至編輯器">
-    在瀏覽器的 GitHub 頁面中，點擊第 `1` 行 `Enter file contents here` 的位置，按 `Ctrl + V`（Mac 為 `Cmd + V`）貼上剛才複製的內容[cite: 2]。
-    *Verification:* 編輯框內出現完整文字，且不再顯示灰色的 `Enter file contents here` 提示字樣。
-  </Step>
-  <Step title="切換預覽檢查排版">
-    點擊編輯器左上角的 **Preview** 分頁按鈕[cite: 2]。
-    *Verification:* 確認第 2 節的「核心規則與內控設計」完整顯示為三欄式表格，且數學符號（如 $N \ge 10$）與超連結皆正常呈現。
-  </Step>
-  <Step title="提交變更 (Commit)">
-    確認無誤後，點擊右上角綠色的 **Commit changes...** 按鈕，並在彈出視窗中再次點擊 **Commit changes** 儲存至 `main` 分支[cite: 2]。
-    *Verification:* 頁面自動跳轉回儲存庫首頁，下方能直接看到渲染完成的雙語 README 說明文件。
-  </Step>
-</Steps>
-
