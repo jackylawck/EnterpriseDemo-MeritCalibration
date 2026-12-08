@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0.0",
+  "formReference": "Demo-Form-MC01",
+  "flowName": "EnterpriseDemo-MeritCalibration-LightweightApproval",
+  "licenseRequirement": "Standard Microsoft 365 Connectors Only (Zero Premium / Zero Dataverse)",
+  "architectureNote": "Sanitized reference specification. Salary calculations remain in local Excel (Demo-Form-MC01); M365 handles final executive approval and read-only PDF archiving only.",
+  "demoEnvironmentPlaceholders": {
+    "tenantSiteUrl": "https://demo-tenant.sharepoint.com/sites/Demo-HR",
+    "archiveLibraryPath": "https://demo-tenant.sharepoint.com/sites/Demo-HR/MeritArchive",
+    "initiatorEmail": "hr-admin@companydemo.com",
+    "approverEmail": "director@companydemo.com",
+    "financeReviewerEmail": "finance-lead@companydemo.com"
+  },
+  "trigger": {
+    "type": "ManualTriggerForSelectedFile",
+    "connector": "SharePoint (Standard)",
+    "inputs": {
+      "cycleYear": "2026-2027",
+      "summaryPdfFileName": "Demo-Form-MC01_Final_Summary.pdf",
+      "effectiveAvgStepAA": 0.98,
+      "withinBudgetCeiling": true
+    }
+  },
+  "actions": [
+    {
+      "step": 1,
+      "name": "PreFlight_Policy_Gate",
+      "type": "Condition",
+      "expression": "@equals(triggerBody()['withinBudgetCeiling'], true)",
+      "onFalse": "Terminate_With_Warning_Exceeds_Budget_Ceiling"
+    },
+    {
+      "step": 2,
+      "name": "Request_Executive_Approval",
+      "type": "StartAndWaitForAnApproval",
+      "connector": "Approvals (Standard)",
+      "assignedTo": [
+        "director@companydemo.com",
+        "finance-lead@companydemo.com"
+      ],
+      "approvalType": "Approve/Reject - Everyone must approve",
+      "title": "Demo-Form-MC01 Final Merit Calibration Sign-Off"
+    },
+    {
+      "step": 3,
+      "name": "Archive_ReadOnly_Snapshot",
+      "type": "SharePoint_CopyAndBreakInheritance",
+      "destination": "https://demo-tenant.sharepoint.com/sites/Demo-HR/MeritArchive",
+      "note": "Copy signed PDF snapshot to restricted HR archive folder; rely on tenant Purview Unified Audit Log for platform-level retention."
+    },
+    {
+      "step": 4,
+      "name": "Notify_Initiator",
+      "type": "SendEmailV2",
+      "connector": "Office 365 Outlook (Standard)",
+      "to": "hr-admin@companydemo.com",
+      "subject": "Demo-Form-MC01 Approved & Archived"
+    }
+  ]
+}
