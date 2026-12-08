@@ -6,7 +6,7 @@
 
   <!-- SEO Core Meta -->
   <title>中小企二維績效調薪校準系統 | EnterpriseDemo-MeritCalibration</title>
-  <meta name="description" content="無需額外授權、純規則驅動（非 AI）的中小企二維績效調薪與小樣本治理參考實作。結合組織×個人跳點矩陣、三級小樣本護欄、頂點封頂與預算中性儀表板，附互動決策沙盒與無 VBA Excel 範本。">
+  <meta name="description" content="無需額外授權、純規則驅動（非 AI）的中小企二維績效調薪與小樣本治理參考實作。透過組織×個人跳點矩陣、三級小樣本護欄、職級頂點封頂與預算中性儀表板，附互動決策沙盒與無 VBA Excel 範本。">
   <meta name="keywords" content="EnterpriseDemo-MeritCalibration, 二維績效調薪矩陣, 中小企薪酬校準, 小樣本績效治理, Merit Matrix, Constrained Forced Distribution, Budget Neutral Calibration, ISO 27001 Control Mapping, HK PDPO Cap 486, Governance as Code">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <meta name="google-site-verification" content="JZ5UohX-CcP_fQV0_DI9VadkKY4ZoTTkUifL88-fIcY">
@@ -105,38 +105,38 @@
   </header>
 
   <main class="container">
-    <!-- Hero: Plain Language First -->
+    <!-- Hero: Executive & Technical Overview -->
     <section class="hero">
-      <p class="eyebrow" data-i18n="eyebrow">中小企薪酬管治・非 AI 確定性參考實作（Demo-Form-MC01）</p>
-      <h1 data-i18n="heroTitle">30 秒看懂：45 人中小企如何在不超預算前提下，做到公平且拉開差距的績效調薪</h1>
+      <p class="eyebrow" data-i18n="eyebrow">中小企薪酬管治與規則工程・非 AI 確定性參考實作（Demo-Form-MC01）</p>
+      <h1 data-i18n="heroTitle">兼顧財務紀律與小團隊程序公平：二維績效連動與受控分佈調薪機制</h1>
       <p class="lead" data-i18n="heroLead">
-        中小企做年度調薪，最常卡在「市道差點控成本」同「細部門得幾個人點計百分比」。本參考實作無需買額外軟件、亦不含任何 AI 推論，透過「公司表現 × 個人表現」跳點矩陣、按人數分級的小樣本護欄與無 VBA Excel 範本，讓管理層與 HR 即場推演每一筆加薪。
+        本專案為一套面向中小型企業的確定性薪酬校準參考實作（Reference Implementation）。無需額外採購第三方授權，亦不含任何 AI 推論組件，透過「組織績效 × 個人績效」二維跳點矩陣、按團隊規模分級的小樣本治理規則及無 VBA 試算表範本，協助管理層與人力資源部門在預設預算上限內完成可追溯的調薪校準。
       </p>
 
       <div class="badge-bar" aria-label="Architecture highlights">
-        <span class="chip chip-blue" data-i18n="chipArch">SME Lightweight • Zero Extra License</span>
+        <span class="chip chip-blue" data-i18n="chipArch">中小企輕量架構・零額外授權</span>
         <span class="chip chip-green" data-i18n="chipControl">Control-Mapped: ISO 27001 / 27701</span>
         <span class="chip chip-neutral" data-i18n="chipNonAi">確定性規則引擎・非 AI</span>
-        <span class="chip chip-amber" data-i18n="chipCsp">Strict CSP • Zero Network Egress</span>
+        <span class="chip chip-amber" data-i18n="chipCsp">Strict CSP・零對外傳輸</span>
       </div>
     </section>
 
-    <!-- Plain-Language Pain vs Solution -->
+    <!-- Pain Points vs Governance Mechanisms -->
     <section class="grid-two" aria-label="Problem and solution comparison">
       <article class="card card-muted">
-        <h2 data-i18n="painTitle">中小企年度調薪的常見痛點</h2>
+        <h2 data-i18n="painTitle">傳統調薪機制的常見管理痛點</h2>
         <ul class="clean-list">
-          <li data-i18n="pain1">只看個人分數加薪，業績轉差時人工成本居高不下；改用齊頭式加薪，又留不住高績效骨幹。</li>
-          <li data-i18n="pain2">3 至 8 人小團隊硬套「A 級最多 5%」，計出「0.3 個名額」引起主管拗數與員工質疑不公。</li>
-          <li data-i18n="pain3">已達職級頂點或非薪點制員工難以統一計算，往往到最後一刻才發現總額超出預算天花板。</li>
+          <li data-i18n="pain1">單一維度掛鉤的財務剛性：調薪若僅依據個人評分，營運承壓時易導致固定薪酬成本剛性膨脹；若改採齊頭式調整，則難以體現高績效員工的報酬差異化。</li>
+          <li data-i18n="pain2">小樣本團隊的配額失真：人數少於 10 人的團隊若直接套用百分比強制分佈（如 A 級上限 5%），會產生不足 1 個名額的計算僵局，影響評核公信力與程序公平。</li>
+          <li data-i18n="pain3">封頂與特殊職級的預算盲區：已達職級薪點上限或非薪點制人員若缺乏統一計算規則，容易在審批後期出現預算偏差。</li>
         </ul>
       </article>
       <article class="card card-accent">
-        <h2 data-i18n="solTitle">本參考架構的應對機制</h2>
+        <h2 data-i18n="solTitle">本參考架構的治理機制</h2>
         <ul class="clean-list">
-          <li data-i18n="sol1">雙維度動態收放：個人實跳薪點同時掛鉤「組別業績（A–F）」與「個人評級（A–F）」，好景多獎、淡市保底。</li>
-          <li data-i18n="sol2">小樣本三級規則：10 人以上用標準比例；5–9 人設 B 級上限 1 人並將 A 級送入跨組池；4 人以下免比例但極端評級須附實證。</li>
-          <li data-i18n="sol3">預算雙重防線：同步追蹤「4.0% 總額天花板」與「封頂後實際平均跳點（AA 欄）」，未簽批前即見超支預警。</li>
+          <li data-i18n="sol1">二維績效連動矩陣：個人實跳薪點同時取決於「組別績效（A–F）」與「個人績效（A–F）」，使整體薪酬池隨營運表現動態調節，同時保留個人貢獻差距。</li>
+          <li data-i18n="sol2">三級小樣本治理規則：10 人或以上團隊依標準百分比封頂；5 至 9 人團隊設 B 級上限 1 人並將 A 級納入跨組校準池統籌；4 人或以下團隊豁免比例限制，但極端評級須附客觀實證。</li>
+          <li data-i18n="sol3">預算中性雙重檢核：同步追蹤「4.0% 總預算天花板」與「封頂後實際生效平均跳點（AA 欄）」，確保跨組微調後整體增幅仍維持於預設基準線內。</li>
         </ul>
       </article>
     </section>
@@ -145,7 +145,7 @@
     <section class="simulator card" aria-labelledby="simHeading">
       <div class="sim-header">
         <h2 id="simHeading" data-i18n="simTitle">互動決策沙盒：45 人虛擬中小企調薪與護欄驗證</h2>
-        <p class="subtext" data-i18n="simSub">無需輸入任何公司資料。點選下列五項預設情境或切換全公司組織績效（Org A–F），即時觀察加薪池收放、小樣本規則攔截與預算緩衝（純瀏覽器本地運算，零資料傳輸）。</p>
+        <p class="subtext" data-i18n="simSub">無需輸入任何真實資料。點選下列五項預設情境或切換全公司組織績效（Org A–F），即時檢視加薪池收放、小樣本規則攔截與預算緩衝（純瀏覽器本地運算，無資料傳輸）。</p>
       </div>
 
       <div class="scenario-bar" id="scenarioBar" role="group" aria-label="Simulation scenarios">
@@ -157,7 +157,7 @@
       </div>
 
       <div class="org-strip">
-        <span class="org-label" data-i18n="lblOrgSwitch">一鍵測試全公司組織績效（Org Rating）：</span>
+        <span class="org-label" data-i18n="lblOrgSwitch">切換全公司組織績效（Org Rating）：</span>
         <div class="org-btn-group" id="orgBtnGroup" role="group" aria-label="Organization rating switcher"></div>
       </div>
 
@@ -224,8 +224,8 @@
       </div>
 
       <div class="explain-box">
-        <p><strong data-i18n="lblPlainTakeaway">白話管理重點：</strong> <span id="simPlain"></span></p>
-        <p><strong data-i18n="lblTechTakeaway">規則引擎與審計機制：</strong> <span id="simTech"></span></p>
+        <p><strong data-i18n="lblPlainTakeaway">治理與業務重點：</strong> <span id="simPlain"></span></p>
+        <p><strong data-i18n="lblTechTakeaway">工程實作與審計機制：</strong> <span id="simTech"></span></p>
       </div>
     </section>
 
@@ -237,7 +237,7 @@
         <summary data-i18n="detDeptTitle">1. 六個通用部門即時監控矩陣（可獨立微調各部門 Org Rating）</summary>
         <div class="details-body">
           <div class="toolbar">
-            <p class="subtext-inline" data-i18n="detDeptDesc">刻意涵蓋 15 / 9 / 7 / 6 / 5 / 3 人三級邊界，直接切換單一部門表現即可見組池與小樣本規則變化。</p>
+            <p class="subtext-inline" data-i18n="detDeptDesc">涵蓋 15 / 9 / 7 / 6 / 5 / 3 人三級規模邊界，調整單一部門表現即可檢視組池上限與小樣本規則變化。</p>
             <button type="button" id="btnReset" class="btn-outline" data-i18n="btnReset">重設基準 (Org=C × Ind=C)</button>
           </div>
           <table class="data-table">
@@ -267,7 +267,7 @@
               <span data-i18n="lblDeptFilter">篩選部門：</span>
               <select id="deptFilter" class="cell-select"></select>
             </label>
-            <span class="subtext-inline" data-i18n="empHint">可直接修改個人評級 A–F 或填入特批跳點，即時連動上方儀表板。</span>
+            <span class="subtext-inline" data-i18n="empHint">可直接調整個人評級 A–F 或填入特批跳點，即時連動上方預算儀表板。</span>
           </div>
           <table class="data-table">
             <thead>
@@ -290,9 +290,9 @@
       </details>
 
       <details open>
-        <summary data-i18n="detToolTitle">3. 想拿回公司用？自訂團隊規模快速試算與範本下載</summary>
+        <summary data-i18n="detToolTitle">3. 企業本地試算與標準範本下載</summary>
         <div class="details-body">
-          <p class="subtext" data-i18n="detToolDesc">輸入貴公司某個部門的約略人數、平均月薪與目標預算比例，於瀏覽器本地即時估算適用小樣本分級與月度預算天花板（絕不上傳）。</p>
+          <p class="subtext" data-i18n="detToolDesc">輸入團隊規模、平均月薪與目標預算比例，於瀏覽器本地即時估算適用小樣本分級與月度預算天花板（無資料上傳）。</p>
           <div class="custom-grid">
             <label class="field">
               <span data-i18n="lblCustomN">團隊人數 (N)</span>
@@ -323,7 +323,7 @@
             <a class="btn-primary" href="./templates/SME_Merit_Calibration_Template.xlsx" download="SME_Merit_Calibration_Template.xlsx" data-i18n="btnDownloadXlsx">下載去敏化 SME Excel 範本 (.xlsx)</a>
             <button type="button" id="btnExportCsv" class="btn-outline" data-i18n="btnExportCsv">匯出目前試算結果 (.csv · 防公式注入)</button>
           </div>
-          <p class="micro-note" data-i18n="xlsxRecalcNote">備註：.xlsx 範本由 Python 讀取 SSOT JSON 自動生成並寫入原生公式（零 VBA 巨集），不預存公式快取，請使用 Microsoft Excel 或 LibreOffice Calc 打開以自動重算。</p>
+          <p class="micro-note" data-i18n="xlsxRecalcNote">備註：.xlsx 範本由 Python 讀取 SSOT JSON 自動生成並寫入原生公式（零 VBA 巨集），不預存公式快取，請使用 Microsoft Excel 或 LibreOffice Calc 開啟以自動重算。</p>
         </div>
       </details>
     </section>
