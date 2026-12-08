@@ -1,0 +1,13 @@
+{
+  "name": "enterprisedemo-meritcalibration",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Zero-dependency, strictly non-AI SME two-dimensional merit matrix, 3-tier small-sample governance sandbox, and SSOT Excel template generator.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build:template": "python3 scripts/build_template.py"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
